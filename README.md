@@ -18,6 +18,8 @@
 
 Output dataframe: [`outputs/courier_summary.csv`](outputs/courier_summary.csv)
 
+Executed notebook with outputs and inline charts: [`ML_TAKS_1.ipynb`](ML_TAKS_1.ipynb)
+
 ### Eligible orders
 
 | order_id | courier | shipped_at | delivered_at | actual_transit_days | promised_days | delivery_status |
@@ -92,6 +94,7 @@ Raw file: 10 rows, 13 columns. Dates were parsed from `DD-MM-YY` format.
 
 ```
 .
+├── ML_TAKS_1.ipynb                            # executed notebook with dataframe + chart outputs
 ├── task1_delivery_sla_analysis.py             # end-to-end Python pipeline
 ├── data/
 │   └── task1_marketplace_delivery_sla_raw.csv # raw input (as provided)
