@@ -8,22 +8,29 @@ Run:
     python task1_delivery_sla_analysis.py
 
 Outputs (written to ./outputs):
+    courier_summary.csv         - final courier-level summary dataframe
     cleaned_orders.csv          - deduplicated, normalised orders + eligibility flags
     excluded_orders.csv         - orders left out of the metric with reasons
-    courier_summary.csv         - final courier-level summary dataframe
     data_cleaning_funnel.csv    - row counts at each cleaning step
     charts/chart1_*.png         - on-time rate by courier
     charts/chart2_*.png         - actual vs promised transit days by order
     charts/chart3_*.png         - eligible orders: on-time vs late counts by courier
     charts/chart4_*.png         - cleaning funnel
+    charts/dashboard_all_charts.png - all four charts in one dashboard
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
+
+# Show chart window when run normally. Set SHOW_CHARTS=0 for headless runs.
+SHOW_CHARTS = os.environ.get("SHOW_CHARTS", "1").strip().lower() not in {"0", "false", "no"}
+if not SHOW_CHARTS:
+    matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -319,10 +326,18 @@ def main() -> None:
     plot_actual_vs_promised(eligible)
     plot_volume_status(summary)
     plot_cleaning_funnel(funnel_df)
+    dashboard = plot_dashboard()
 
     print(f"\nOverall May 2026 on-time rate: {overall_on_time}/{overall_eligible} = {overall_rate:.0%}")
     print(f"\nOutputs written to: {OUT_DIR}")
     print("Charts written to:", CHART_DIR)
+    print("Dashboard saved to:", CHART_DIR / "dashboard_all_charts.png")
+
+    if SHOW_CHARTS and matplotlib.get_backend().lower() not in {"agg", "pdf", "svg", "ps"}:
+        print("\nOpening chart dashboard window... (close the window to finish)")
+        plt.show()
+    else:
+        plt.close(dashboard)
 
 
 # ---------------------------------------------------------------------------
@@ -525,6 +540,30 @@ def plot_cleaning_funnel(funnel: pd.DataFrame) -> None:
     fig.tight_layout()
     fig.savefig(CHART_DIR / "chart4_cleaning_funnel.png", bbox_inches="tight")
     plt.close(fig)
+
+
+def plot_dashboard() -> plt.Figure:
+    """Combine all four saved charts into one dashboard window and PNG."""
+    charts = [
+        ("chart1_on_time_rate_by_courier.png", "1. On-time delivery rate by courier"),
+        ("chart2_actual_vs_promised_by_order.png", "2. Actual vs promised transit days"),
+        ("chart3_volume_on_time_vs_late.png", "3. Eligible order volume: on time vs late"),
+        ("chart4_cleaning_funnel.png", "4. Cleaning funnel: raw rows to eligible orders"),
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(16, 10.5))
+    for ax, (filename, title) in zip(axes.flat, charts):
+        ax.imshow(plt.imread(CHART_DIR / filename))
+        ax.axis("off")
+        ax.set_title(title, fontsize=12, fontweight="bold", pad=8)
+    fig.suptitle(
+        "Task 1 Dashboard — Marketplace Delivery SLA (May 2026)",
+        fontsize=17,
+        fontweight="bold",
+        y=0.99,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.savefig(CHART_DIR / "dashboard_all_charts.png", dpi=150, bbox_inches="tight")
+    return fig
 
 
 if __name__ == "__main__":

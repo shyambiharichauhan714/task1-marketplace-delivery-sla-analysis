@@ -104,7 +104,8 @@ Raw file: 10 rows, 13 columns. Dates were parsed from `DD-MM-YY` format.
 │       ├── chart1_on_time_rate_by_courier.png
 │       ├── chart2_actual_vs_promised_by_order.png
 │       ├── chart3_volume_on_time_vs_late.png
-│       └── chart4_cleaning_funnel.png
+│       ├── chart4_cleaning_funnel.png
+│       └── dashboard_all_charts.png
 ├── requirements.txt
 └── README.md
 ```
@@ -116,4 +117,11 @@ pip install -r requirements.txt
 python task1_delivery_sla_analysis.py
 ```
 
-The script prints the data-quality audit, eligible orders and the courier summary dataframe to the console, and regenerates all CSV and PNG outputs in `outputs/`.
+The script prints the data-quality audit, eligible orders and the courier summary dataframe to the console, opens a dashboard window showing all four charts (close it to finish), and regenerates all CSV and PNG outputs in `outputs/`.
+
+Headless run (no chart window):
+
+```bash
+SHOW_CHARTS=0 python task1_delivery_sla_analysis.py   # macOS/Linux
+$env:SHOW_CHARTS="0"; python task1_delivery_sla_analysis.py  # Windows PowerShell
+```
