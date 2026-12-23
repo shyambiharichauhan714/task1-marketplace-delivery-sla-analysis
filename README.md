@@ -100,6 +100,8 @@ Raw file: 10 rows, 13 columns. Dates were parsed from `DD-MM-YY` format.
 │   └── task1_marketplace_delivery_sla_raw.csv # raw input (as provided)
 ├── outputs/
 │   ├── courier_summary.csv                    # final summary dataframe
+│   ├── task1_cleaned_data.csv                 # cleaned dataset exported by notebook
+│   ├── task1_courier_summary.csv              # summary exported by notebook
 │   ├── cleaned_orders.csv                     # cleaned orders + metrics + eligibility
 │   ├── excluded_orders.csv                    # excluded orders with reasons
 │   ├── data_cleaning_funnel.csv               # row counts per cleaning step
