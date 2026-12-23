@@ -1,0 +1,5 @@
+order_id,customer_id,order_date_parsed,shipped_at_parsed,delivered_at_parsed,updated_at_parsed,city,courier,payment_status,order_status,promised_days,order_value,is_test_order,actual_transit_days,delivery_status,eligible,exclusion_reason
+O1004,C04,2026-05-05,2026-05-06,2026-06-01,2026-06-01,Pune,Blue Dart,Paid,Delivered,4,2000,No,26,,False,Delivered outside May 2026 (not in scope)
+O1005,C05,2026-05-08,2026-05-09,,2026-05-10,Chennai,FastBee,Paid,Cancelled,3,700,No,,,False,Not delivered (cancelled / missing delivered_at)
+O1007,C07,2026-05-12,2026-05-13,2026-05-15,2026-05-15,Bengaluru,ShipQuick,Paid,Delivered,2,1,Yes,2,,False,Test / internal order
+O1008,C08,2026-05-15,2026-05-16,2026-05-18,2026-05-18,Pune,FastBee,Paid,Delivered,-2,500,No,2,,False,Invalid promised_days (<= 0 or missing)

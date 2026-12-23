@@ -1,0 +1,8 @@
+step,rows_remaining,rows_removed
+Raw rows loaded,10,
+Removed exact duplicate rows,9,1.0
+De-duplicated to one latest row per order,8,1.0
+Removed test orders (is_test_order = Yes),7,1.0
+Removed non-delivered orders,6,1.0
+Kept deliveries in May 2026,5,1.0
+Removed invalid promised_days,4,1.0
